@@ -92,7 +92,7 @@ export default function App() {
           <a className="btn" href={mailHref}>Request a demo</a>
         </div>
         <div className="hero">
-          <div>
+          <div className="panel">
             <h1>Catch the payment that looks wrong before it costs you.</h1>
             <p className="lede">
               {CFG.brand} reads your bank statement on your own computer and flags payments that look unusual: the same amount paid twice, a payment far larger than usual, a first payment to someone new.

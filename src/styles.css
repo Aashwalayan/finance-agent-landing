@@ -81,3 +81,6 @@ p{margin:0 0 18px}
 .cards{grid-template-columns:1fr}.card:nth-child(n){margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.panel{padding:40px;border:1px solid color-mix(in srgb,var(--fg) 35%,transparent);background:linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--fg) 12%,transparent) 50%,transparent 60%) 100% 0/300% 100%,rgba(42,42,46,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:glare 11s linear infinite;text-shadow:none}
+.panel h1{font-size:clamp(38px,5vw,68px)}
