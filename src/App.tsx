@@ -115,7 +115,7 @@ export default function App() {
         </div>
       </BlobSection>
 
-      <BlobSection tone="dusk">
+      <BlobSection tone="dusk" windows=".cards">
         <div className="split">
           <h2>What it does</h2>
           <div className="cards">
