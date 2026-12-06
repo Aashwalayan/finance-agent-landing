@@ -11,10 +11,12 @@ interface Props {
   label: string
   variant: 'seg' | 'list' // seg = horizontal switch, list = vertical list beside its panel
   panelClass?: string
+  // Keep every panel the same size (the tallest one), so switching never moves the page.
+  sameSize?: boolean
 }
 
 // A tab list whose highlight slides to the chosen item, with the panel sliding in.
-export default function Tabs({ items, label, variant, panelClass = 'tp' }: Props) {
+export default function Tabs({ items, label, variant, panelClass = 'tp', sameSize = false }: Props) {
   const [cur, setCur] = useState(0)
   const [dir, setDir] = useState(1)
   const [ready, setReady] = useState(false)
@@ -65,6 +67,11 @@ export default function Tabs({ items, label, variant, panelClass = 'tp' }: Props
     transition: ready ? undefined : 'none'
   } as CSSProperties
 
+  const slide = {
+    '--dx': vertical ? '0px' : `${24 * dir}px`,
+    '--dy': vertical ? `${24 * dir}px` : '0px'
+  } as CSSProperties
+
   const active = items[cur]
   const list = (
     <div className={vertical ? 'tl' : 'seg'} role="tablist" aria-label={label}>
@@ -88,15 +95,26 @@ export default function Tabs({ items, label, variant, panelClass = 'tp' }: Props
       ))}
     </div>
   )
-  const panel = (
-    <div
-      key={active.id}
-      id={`panel-${active.id}`}
-      role="tabpanel"
-      aria-labelledby={`tab-${active.id}`}
-      className={`${panelClass} enter`}
-      style={{ '--dx': vertical ? '0px' : `${24 * dir}px`, '--dy': vertical ? `${24 * dir}px` : '0px' } as CSSProperties}
-    >
+
+  // Same-size mode: all panels sit in one grid cell, so the cell is as tall as the tallest panel.
+  // Only the chosen one is visible.
+  const panel = sameSize ? (
+    <div className="stack">
+      {items.map((it, k) => (
+        <div
+          key={it.id}
+          id={`panel-${it.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${it.id}`}
+          className={`${panelClass}${k === cur ? ' on enter' : ''}`}
+          style={slide}
+        >
+          {it.panel}
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div key={active.id} id={`panel-${active.id}`} role="tabpanel" aria-labelledby={`tab-${active.id}`} className={`${panelClass} enter`} style={slide}>
       {active.panel}
     </div>
   )

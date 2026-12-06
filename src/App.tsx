@@ -109,13 +109,13 @@ export default function App() {
               <p>This is 4.8 times the usual payment to Supplier X. Check it against the invoice.</p>
             </div>
             <div className="ex-s">
-              <Tabs items={decisions} label="Your decision" variant="seg" panelClass="ex-p" />
+              <Tabs items={decisions} label="Your decision" variant="seg" panelClass="ex-p" sameSize />
             </div>
           </div>
         </div>
       </BlobSection>
 
-      <BlobSection tone="dusk" windows=".cards">
+      <BlobSection tone="dusk" windows=".card">
         <div className="split">
           <h2>What it does</h2>
           <div className="cards">
@@ -130,7 +130,7 @@ export default function App() {
       </BlobSection>
 
       <BlobSection tone="ink" id="how">
-        <div className="split">
+        <div className="split panel">
           <h2>How it works</h2>
           <Tabs items={steps} label="Steps" variant="list" />
         </div>
@@ -147,13 +147,13 @@ export default function App() {
       </BlobSection>
 
       <BlobSection tone="ink" id="plans">
-        <div className="split">
+        <div className="split panel">
           <div>
             <h2>Plans</h2>
             <p style={{ marginTop: 16 }}>Prices are announced at launch.</p>
           </div>
           <div>
-            <Tabs items={plans} label="Plan" variant="seg" />
+            <Tabs items={plans} label="Plan" variant="seg" sameSize />
           </div>
         </div>
       </BlobSection>
@@ -166,12 +166,12 @@ export default function App() {
       </BlobSection>
 
       <BlobSection tone="ink" id="contact">
-        <div className="split">
+        <div className="split panel">
           <h2>See it on your own statement</h2>
           <div className="copy">
             <p>Tell us which bank you use and we will arrange a demo. We will go through one of your statements with you and show you what it flags.</p>
             <div className="btns">
-              <a className="btn fill" href={waHref}>Message us on WhatsApp</a>
+              <a className="btn" href={waHref}>Message us on WhatsApp</a>
               <a className="btn" href={mailHref}>Send an email</a>
             </div>
           </div>
